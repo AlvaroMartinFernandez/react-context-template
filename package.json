@@ -11,6 +11,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "lucide-react": "^0.561.0",
         "prop-types": "^15.8.1",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
@@ -20,6 +21,7 @@
         "@types/react": "^18.2.18",
         "@types/react-dom": "^18.2.7",
         "@vitejs/plugin-react": "^4.0.4",
+        "@vitejs/plugin-react-swc": "^3.11.0",
         "eslint": "^8.46.0",
         "eslint-plugin-react": "^7.33.1",
         "eslint-plugin-react-hooks": "^4.6.0",
@@ -27,6 +29,6 @@
         "vite": "^4.4.8"
     },
     "engines": {
-    "node": ">=20.0.0"
-  }
+        "node": ">=20.0.0"
+    }
 }
