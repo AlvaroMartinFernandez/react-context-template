@@ -249,64 +249,8 @@ Manejo de query params (`?page=2`).
 
 ---
 
-### `useNavigation` (Data Router)
 
-Devuelve el estado de navegación:
-- `idle`
-- `loading`
-- `submitting`
-
-Ideal para spinners globales.
-
----
-
-## 8️⃣ Flujo completo del router
-
-1. `RouterProvider` monta el router
-2. El router lee la URL
-3. Busca rutas coincidentes
-4. Renderiza el `element` padre
-5. Inserta la ruta hija en el `<Outlet />`
-6. Los hooks funcionan gracias al contexto
-
----
-
-## 9️⃣ Mapa mental final
-
-```
-RouterProvider
-   ↓
-router (configuración)
-   ↓
-Route (padres e hijas)
-   ↓
-Layout (estructura)
-   ↓
-Outlet (hueco)
-   ↓
-Página activa
-```
-
----
-
-## ✅ Resumen rápido
-
-- `RouterProvider` conecta el router con React
-- `router` define las rutas
-- `Route` describe reglas de render
-- `element` indica el componente
-- `Outlet` es el hueco para rutas hijas
-- `errorElement` maneja errores
-- Rutas dinámicas usan `:id`
-- Hooks permiten navegar y leer la URL
-
----
-
-📘 **Este documento puede exportarse directamente como `.md`.**
-
----
-
-## 🔗 El componente `Link`
+## 8️⃣  El componente `Link`
 
 El componente `Link` de `react-router-dom` permite la **navegación interna** entre rutas de la aplicación sin recargar la página.
 
@@ -347,4 +291,53 @@ function Navbar() {
 - `<Link>` es para rutas internas, `<a>` para enlaces externos
 
 ---
+
+
+## 9️⃣ Flujo completo del router
+
+1. `RouterProvider` monta el router
+2. El router lee la URL
+3. Busca rutas coincidentes
+4. Renderiza el `element` padre
+5. Inserta la ruta hija en el `<Outlet />`
+6. Los hooks funcionan gracias al contexto
+
+---
+
+## 9️ Mapa mental final
+
+```
+RouterProvider
+   ↓
+router (configuración)
+   ↓
+Route (padres e hijas)
+   ↓
+Layout (estructura)
+   ↓
+Outlet (hueco)
+   ↓
+Página activa
+```
+
+---
+
+## ✅ Resumen rápido
+
+- `RouterProvider` conecta el router con React
+- `router` define las rutas
+- `Route` describe reglas de render
+- `element` indica el componente
+- `Outlet` es el hueco para rutas hijas
+- `errorElement` maneja errores
+- Rutas dinámicas usan `:id`
+- Hooks permiten navegar y leer la URL
+
+---
+
+[Documentacion oficial](https://reactrouter.com/)
+
+---
+
+
 

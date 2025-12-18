@@ -20,7 +20,7 @@ export const router = createBrowserRouter(
     // Root Route: All navigation will start from here.
     <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>}>
       {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
-      <Route index element={<Home />} />
+      <Route path="/" element={<Home />} />
       <Route path="/pokemon/:name" element={<PokemonDetail />} />
     </Route>
   )
