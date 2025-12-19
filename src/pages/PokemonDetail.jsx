@@ -10,13 +10,17 @@ import {
   Zap,
   Heart,
 } from "lucide-react";
+import useGlobalReducer from "../hooks/useGlobalReducer";
 
 export const PokemonDetail = () => {
-  const { name } = useParams();
-  const [pokemon, setPokemon] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const navigate = useNavigate();
+  const{store,dispatch} = useGlobalReducer()
+  const navigate =useNavigate()
+
+  const params = useParams()
+  const pokemonName =params.name
+  const [pokemon, setPokemon] = useState(store.pokemonList.find(pokemon=>pokemon.name ===pokemonName));
+  console.log(pokemon)
+  const [loading,setLoading] =useState(false)
 
   function handleBack() {
     navigate(-1);
@@ -24,27 +28,12 @@ export const PokemonDetail = () => {
 
   useEffect(() => {
     setLoading(true);
-    setError(null);
-    fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("No se encontró el Pokémon");
-        return res.json();
-      })
-      .then((data) => {
-        setPokemon(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError("No se encontró el Pokémon");
-        setLoading(false);
-      });
-  }, [name]);
+
+      setLoading(false);
+  }, []);
 
   if (loading)
     return <div className="text-center mt-5">Cargando Pokémon...</div>;
-  if (error)
-    return <div className="alert alert-danger text-center mt-5">{error}</div>;
-  if (!pokemon) return null;
 
   return (
     <div className="container mt-5">
