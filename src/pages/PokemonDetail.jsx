@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -13,27 +12,18 @@ import {
 import useGlobalReducer from "../hooks/useGlobalReducer";
 
 export const PokemonDetail = () => {
-  const{store,dispatch} = useGlobalReducer()
+  const{store} = useGlobalReducer()
   const navigate =useNavigate()
 
   const params = useParams()
   const pokemonName =params.name
-  const [pokemon, setPokemon] = useState(store.pokemonList.find(pokemon=>pokemon.name ===pokemonName));
+  const pokemon =store.pokemonList.find(pokemon=>pokemon.name ===pokemonName)
   console.log(pokemon)
-  const [loading,setLoading] =useState(false)
 
   function handleBack() {
     navigate(-1);
   }
 
-  useEffect(() => {
-    setLoading(true);
-
-      setLoading(false);
-  }, []);
-
-  if (loading)
-    return <div className="text-center mt-5">Cargando Pokémon...</div>;
 
   return (
     <div className="container mt-5">
